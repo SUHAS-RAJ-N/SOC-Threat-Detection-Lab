@@ -14,7 +14,7 @@ Investigate successful Windows login events using Event Viewer.
 - Logon Type: 5
 - Account Name: SYSTEM
 - Process Name: C:\Windows\System32\services.exe
-- Process ID: 0x53c
+- Process ID: 0x500
 - Audit Status: Success
 
 ## Analysis
