@@ -3,27 +3,38 @@
 ## Objective
 Investigate failed Windows login attempts using Event Viewer.
 
-## Tool Used
+## Tools Used
 - Windows Event Viewer
 - Windows 11
 
-## Event ID Investigated
+## Event Investigated
 4625 – Failed Logon
 
 ## Observed Findings
-- Account Name: suhas
+- Subject Account: SUHAS$
 - Logon Type: 2
+- Target Account: Not provided
 - Failure Reason: Unknown user name or bad password
-- Source Network Address: -
+- Status: 0xC000006D
+- Sub Status: 0xC000006A
+- Caller Process ID: 0x207c
+- Caller Process: AsusSoftwareManager.exe
+- Authentication Package: Negotiate
+- Source Network Address: Not recorded
 
-## Analysis
+## SOC Analyst Analysis
+
 Event ID 4625 records a failed logon attempt.
 
-Logon Type 2 represents an interactive logon, typically at the local computer.
+Logon Type 2 represents an interactive logon.
 
-The failure reason indicates that the username was unknown or the password was incorrect.
+The status and sub-status codes indicate a logon failure caused by an incorrect password.
 
-The source network address was not recorded in this event.
+The calling process was identified as AsusSoftwareManager.exe. Further verification is required to establish whether this activity is legitimate.
+
+No source network address was recorded in this event.
+
+A single failed login does not establish malicious activity.
 
 ## Conclusion
-Successfully located and examined a Windows failed logon event. A single failed login does not establish malicious activity.
+Successfully investigated a Windows failed logon event and examined its failure codes, process information and authentication details.
